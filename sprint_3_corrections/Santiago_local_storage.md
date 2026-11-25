@@ -1,6 +1,6 @@
 # Santiago: persistent recently viewed recommendations
 
-Santiago added a **Recently viewed** button on Flutter Home. It opens a local history of up to five distinct recommendations previously opened from the **For you** catalog by the signed-in user. This is a user-facing history, separate from the five-entry, five-minute [in-memory detail LRU](Santiago_caching_connectivity.md). See [Flutter PR #46](https://github.com/Moviles-G13-S1/whynot-front-flutter/pull/46) and the [implementation notes](https://github.com/Moviles-G13-S1/whynot-front-flutter/blob/master/docs/recently-viewed-recommendations.md).
+Santiago added a **Recently viewed** button on Flutter Home. It opens a local history of up to five distinct recommendations previously opened from the **For you** catalog by the signed-in user. This is a user-facing history, separate from the five-entry, five-minute [in-memory detail LRU](../sprint_3/Santiago_caching_connectivity.md). See [Flutter PR #46](https://github.com/Moviles-G13-S1/whynot-front-flutter/pull/46) and the [implementation notes](https://github.com/Moviles-G13-S1/whynot-front-flutter/blob/master/docs/recently-viewed-recommendations.md).
 
 ## Storage and behavior
 
