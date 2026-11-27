@@ -1,0 +1,14 @@
+iPhone 17 Pro simulator, app data container (UID replaced by <uid>):
+
+1) After choosing A-Z
+$ ls Documents/stores_preferences/
+<uid>.json
+$ cat Documents/stores_preferences/<uid>.json
+{"version":1,"userId":"<uid>","sort":"name","updatedAt":"2026-11-27T14:52:52.516264Z"}
+
+2) App terminated (xcrun simctl terminate), relaunched, then reinstalled with a new build:
+   Your stores opened with A-Z selected and the stores in alphabetical order (06_sort_az_restored_after_restart.png).
+
+3) After choosing Most to buy
+$ cat Documents/stores_preferences/<uid>.json
+{"version":1,"userId":"<uid>","sort":"pendingValue","updatedAt":"2026-11-27T14:54:14.263057Z"}
