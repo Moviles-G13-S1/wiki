@@ -1,0 +1,7 @@
+Debug build, iPhone 17 Pro simulator, before (no memCacheWidth). Image cache read via VM service (PaintingBinding.instance.imageCache).
+Pass 1: reset at Home            -> cacheBytes 0, images 0
+        Your stores list         -> cacheBytes 1695524, images 10, live 6
+        Bombardier store page    -> cacheBytes 14614756, images 11, live 2
+Pass 2: back, reset, store page  -> cacheBytes 13130176, images 7, live 2
+Flutter oversized-image report (debugInvertOversizedImages):
+  Image has a display size of 192x192 but a decode size of 2696x1198, which uses an additional 16629KB (device pixel ratio 3.0).

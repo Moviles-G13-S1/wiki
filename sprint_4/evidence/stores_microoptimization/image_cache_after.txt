@@ -1,0 +1,7 @@
+Debug build, iPhone 17 Pro simulator, after (StoreLogo memCacheWidth + CoverResizeImage thumbnails). Same protocol as before.
+Pass: reset at Home            -> cacheBytes 0, images 0
+      Your stores list         -> cacheBytes 1589744, images 10, live 6
+      Bombardier store page    -> cacheBytes 1972596, images 12, live 2
+Flutter oversized-image report (debugInvertOversizedImages):
+  Image has a display size of 192x192 but a decode size of 432x192, which uses an additional 240KB (device pixel ratio 3.0).
+  (The extra width is the part BoxFit.cover crops; decoding smaller makes the photo blurry: a width-only 192x85 decode was tried and rejected.)

@@ -1,0 +1,38 @@
+{
+  "recordedSeconds": 56.5,
+  "events": 54294,
+  "storesGroupings": [
+    {
+      "fromCache": true,
+      "products": 11,
+      "ms": 1.99
+    },
+    {
+      "fromCache": false,
+      "products": 11,
+      "ms": 2.06
+    },
+    {
+      "fromCache": true,
+      "products": 11,
+      "ms": 1.68
+    },
+    {
+      "fromCache": false,
+      "products": 11,
+      "ms": 2.43
+    }
+  ],
+  "storesReused": 0,
+  "groupingIsolatesStarted": 4,
+  "widgetBuilds": {
+    "StoresScreen": 1,
+    "_StoreTile": 30,
+    "StoreLogo": 31,
+    "_Overview": 5,
+    "CachedNetworkImage": 32,
+    "_StoreProductTile": 1,
+    "StoreDetailScreen": 1
+  },
+  "totalGroupingMs": 8.16
+}

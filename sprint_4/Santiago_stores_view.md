@@ -9,6 +9,8 @@ Santiago added **Your stores** to Flutter Home. It groups the signed-in user's s
 | Caching | Store logos and product images are **disk-cached**; the SQLite copy opens the view instantly |
 | Eventual connectivity | Every connection case has a defined screen; see the table below |
 
+The view was later profiled and micro-optimized: see [Stores view micro-optimizations](Santiago_stores_microoptimization.md).
+
 ## What the user sees
 
 - **Your stores** ([`stores_screen.dart`](https://github.com/Moviles-G13-S1/whynot-front-flutter/blob/master/lib/views/screens/stores_screen.dart)): the number of stores and how many products are linked, then one card per store with its logo, name, domain, product count, purchased count and the value still to buy. Stores are ordered by products, then value still to buy, then name. A footer counts the products without a usable store link.

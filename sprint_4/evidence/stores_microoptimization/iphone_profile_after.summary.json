@@ -1,0 +1,23 @@
+{
+  "recordedSeconds": 32.4,
+  "events": 52337,
+  "storesGroupings": [
+    {
+      "fromCache": true,
+      "products": 11,
+      "ms": 1.16
+    }
+  ],
+  "storesReused": 3,
+  "groupingIsolatesStarted": 1,
+  "widgetBuilds": {
+    "StoresScreen": 1,
+    "_StoreTile": 6,
+    "StoreLogo": 7,
+    "_Overview": 4,
+    "CachedNetworkImage": 8,
+    "_StoreProductTile": 1,
+    "StoreDetailScreen": 1
+  },
+  "totalGroupingMs": 1.16
+}
