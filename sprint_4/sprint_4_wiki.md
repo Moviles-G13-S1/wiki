@@ -44,32 +44,52 @@ All Sprint 2 and Sprint 3 features are part of this delivery. Changes made becau
 *Justify that the value proposition is delivered, based on the implemented features, the implemented business questions, the revenue model and the collected data, and compare the first value proposition with the final app.*
 
 ### 2.1 Value proposition as first described
-TBD (responsible: TBD)
+
+From the [Sprint 1 report](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-value-proposition-and-revenue-model): *WhyNot is the one place to save anything you're interested in buying, from any store, and get told the moment it is actually worth buying.* It replaces screenshots, open tabs and forgotten carts with a single list, independent of store or category.
 
 ### 2.2 Features that deliver it
-TBD — refer to section [5a](#5a-features-delivered).
+
+| Part of the value proposition | Features that deliver it (see [5a](#5a-features-delivered)) |
+|---|---|
+| One place to save anything, from any store | Wishlists and product creation (Sprint 2); pictures from any store link or from the gallery (Sprint 4); Global Product Search & Filters across all wishlists (Sprint 4). |
+| Going back to the store to buy | Store link on every product (Sprint 2); context-aware nearby stores (Sprint 3); Store Directory by category (Sprint 4). |
+| Deciding when a purchase is worth it | Smart recommendations (Sprint 3); marking purchases with the price paid and the money saved (Sprint 3); Monthly Spending Summary by month and category (Sprint 4). |
+| Trust and access | Authentication and profile (Sprint 2); biometric unlock / Face ID (Sprint 4); offline access in every feature (eventual connectivity, section [5c](#5c-eventual-connectivity-strategies)). |
 
 ### 2.3 Business questions and collected data
 
-| Business question | Collected data (Admin Web) |
-|---|---|
-| Home load time per platform (Miguel) | [Admin Web](evidence/miguel_home_load_time/admin_web_home_load_time.jpg) |
-| Errors vs. saved products (Juliana) | [Correlation overview](evidence/juliana_bq_dashboard/01_dashboard_overview.png) · [Business insight](evidence/juliana_bq_dashboard/02_business_insight.png) |
-| Online stores in saved products (Santiago) | [Overview](evidence/stores_dashboard/01_online_stores_overview.png) · [Ranking](evidence/stores_dashboard/02_online_stores_ranking_detail.png) |
-| Nearby store detail opens per week (Juan Felipe) | [Admin Web](evidence/juan_felipe_nearby_bq/01_admin_web_nearby_detail_opens.png) |
-| Products unpurchased for 30+ days (Martín) | [BQ page](Martin_unpurchased_for_30_days_BQ.md#admin-web) |
-| TBD (Jerónimo) | TBD |
+| Business question | What it shows about the value proposition | Collected data (Admin Web) |
+|---|---|---|
+| Home load time per platform (Miguel) | Whether the first screen is fast enough to be the daily entry point (Android average 1.72 s after the optimization). | [Admin Web](evidence/miguel_home_load_time/admin_web_home_load_time.jpg) |
+| Errors vs. saved products (Juliana) | Whether technical problems reduce how much users save. | [Correlation overview](evidence/juliana_bq_dashboard/01_dashboard_overview.png) · [Business insight](evidence/juliana_bq_dashboard/02_business_insight.png) |
+| Online stores in saved products (Santiago) | That users really save from many different stores, and which stores matter for partnerships. | [Overview](evidence/stores_dashboard/01_online_stores_overview.png) · [Ranking](evidence/stores_dashboard/02_online_stores_ranking_detail.png) |
+| Products unpurchased for 30+ days (Martín) | How many saved products wait a long time before being bought: the moment where reminders or deals add value. | [BQ page](Martin_unpurchased_for_30_days_BQ.md#admin-web) |
+| Nearby store detail opens per week (Juan Felipe) | Whether users use the bridge from the list to a physical store. | [Admin Web](evidence/juan_felipe_nearby_bq/01_admin_web_nearby_detail_opens.png) |
+| TBD (Jerónimo) | TBD | TBD |
 
-TBD: short interpretation of what these numbers say about the value proposition.
+The Sprint 2 and Sprint 3 BQs (saved products per user, recommended saves, purchases by category, money saved, buying patterns) remain in the same Admin Web and complete the picture of how products move from saved to purchased.
 
 ### 2.4 Revenue model
-TBD
+
+The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-value-proposition-and-revenue-model) keeps saving free and earns money around the moment a saved item is bought:
+
+| Revenue stream (Sprint 1) | What the final app already supports |
+|---|---|
+| Affiliate commissions | Every product keeps its store link and the app sends the user back to the store to buy; the store-domains BQ identifies which stores generate the most saved products, which is the starting point for affiliate agreements. |
+| WhyNot Plus (paid tier) | The features a premium tier would extend already exist: monthly spending by category, purchase history and money saved. |
+| Sponsored deals | Recommendations, nearby stores and the store directory are the surfaces where clearly labeled sponsored stores would appear. |
 
 ### 2.5 First description vs. final app
 
 | Promised in Sprint 1 | Final app | Comment |
 |---|---|---|
-| TBD | TBD | TBD |
+| Save products from any store in one place | Delivered | Wishlists, products from any link or the gallery, global search. |
+| Price tracking and price-drop / target-price notifications | Replaced | The team prioritized what happens around the purchase: the saved price, the price paid, the money saved and the monthly spending, instead of automatic price checks and push notifications. |
+| Know when a purchase is worth it | Delivered in a different way | Recommendations, nearby stores, money saved and the monthly spending summary help the user decide and review each purchase. |
+| Return directly to the product page | Delivered | Store link per product, nearby stores and store directory. |
+| Free core, revenue around purchases | Kept, ready for affiliates | The core stays free; store links and store-domain data are the base for affiliate agreements. |
+
+**Value proposition of the final app.** WhyNot is the one place to save anything you want to buy, from any store, find it again in seconds, go back to the store (online or nearby) when it is time to buy, and see what was saved and spent once it is bought, also without connection.
 
 ---
 
@@ -198,3 +218,4 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 |---|---|---|---|
 | Android | Firebase App Distribution `isis3510-13-android-Sprint4`, one invitation per TA, description with test users and useful locations (TAs can create a new user); then the MS Teams general-channel message: "As group 13, we have sent an apk named of isis3510-13-android-Sprint4.apk. We work in kotlin for Android" | Juan Felipe | TBD |
 | iOS | MS Teams message to the TAs to coordinate testing on a real device: "As group 13, we are ready to have our apps tested by the TAs. We work in flutter for iOS" | Juliana | TBD |
+
