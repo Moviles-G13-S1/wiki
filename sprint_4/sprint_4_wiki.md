@@ -139,7 +139,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 | Biometric unlock / Face ID | 4 | Juan Felipe | Juliana | [Juan Felipe](Juan_Felipe_biometric_unlock.md) · [Juliana](Juliana_face_id.md) |
 | Picture links and gallery photos | 4 | Juan Felipe | TBD | [Juan Felipe](Juan_Felipe_picture_links_and_gallery.md) |
 
-TBD: confirm the Sprint 2 and Sprint 3 rows against the earlier wikis.
+
 
 ### 5b. Business questions of Sprint 4
 
