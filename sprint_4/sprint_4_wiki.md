@@ -220,3 +220,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 | Android | Firebase App Distribution `isis3510-13-android-Sprint4`, one invitation per TA, description with test users and useful locations (TAs can create a new user); then the MS Teams general-channel message: "As group 13, we have sent an apk named of isis3510-13-android-Sprint4.apk. We work in kotlin for Android" | Juan Felipe | TBD |
 | iOS | MS Teams message to the TAs to coordinate testing on a real device: "As group 13, we are ready to have our apps tested by the TAs. We work in flutter for iOS" | Juliana | TBD |
 
+---
+## 8. Ethics Video
+https://youtu.be/t65mB-n25Vo
+
