@@ -31,6 +31,3 @@ Only the opt-in choice is stored, in DataStore Preferences ([`BiometricPreferenc
 - [`BiometricControllerTest`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/test/java/com/example/whynotkotlin/controller/BiometricControllerTest.kt) (4 tests).
 - Tested on the Samsung Galaxy A35: activation, unlock, cancel and retry, Back, and log in with password.
 
-
-- [`BiometricControllerTest`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/test/java/com/example/whynotkotlin/controller/BiometricControllerTest.kt) (4 tests).
-- Tested on the Samsung Galaxy A35: activation, unlock, cancel and retry, Back, and log in with password.
