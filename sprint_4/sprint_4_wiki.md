@@ -1,0 +1,200 @@
+# Sprint 4 – App Implementation and Definition
+ISIS-3510 Construcción de Aplicaciones Móviles · Team 13 – WhyNot
+
+Corrections to the Sprint 3 deliverable are documented in [Sprint 3 – Corrections](../sprint_3_corrections/README.md). The original [Sprint 3 page](../sprint_3/sprint_3_wiki.md) is unchanged.
+
+Teams: Android (Kotlin) is Juan Felipe Sáenz, Miguel Velandia and Martín Riveira. iOS (Flutter) is Juliana Durán, Santiago Casasbuenas and Jerónimo Franco.
+
+> Sections follow the "Wiki / Repository Contents" items of the Sprint 4 activity description. **TBD** marks what the owner still has to add.
+
+---
+
+## GitHub Repositories
+
+All repositories belong to **Moviles-G13-S1** and share the same Firebase backend and database.
+
+| Repository | Description | Link |
+|---|---|---|
+| Flutter Frontend (iOS) | Mobile application developed in Flutter | [whynot-front-flutter](https://github.com/Moviles-G13-S1/whynot-front-flutter) |
+| Kotlin Frontend (Android) | Native Android mobile application | [whynot-front-kotlin](https://github.com/Moviles-G13-S1/whynot-front-kotlin) |
+| Backend | Firebase Cloud Functions, Firestore and business logic | [whynot-back](https://github.com/Moviles-G13-S1/whynot-back) |
+| Admin Dashboard | Web analytics dashboard for business questions | [whynot-analytics-dashboard](https://github.com/Moviles-G13-S1/whynot-analytics-dashboard) |
+| Wiki | Sprint documentation, technical strategies and evidence | [wiki](https://github.com/Moviles-G13-S1/wiki) |
+
+---
+
+## 1. Features from Sprint 2 and Sprint 3 [0 points]
+
+All Sprint 2 and Sprint 3 features are part of this delivery. Changes made because of the Sprint 3 oral exam feedback:
+
+| Change | Android (Kotlin) | iOS (Flutter) | Details |
+|---|---|---|---|
+| Local storage for Smart Recommendations | Juan Felipe | – | [Recommendation local storage](../sprint_3_corrections/Juan_Felipe_recommendation_local_storage.md) · [Monthly Spending page, Sprint 3 correction](Juan_Felipe_monthly_spending.md#sprint-3-correction-local-storage-for-smart-recommendations) |
+| Concurrency, local storage and caching in Purchases | Miguel | – | [Purchases strategies](../sprint_3_corrections/Miguel_purchases_strategies.md) |
+| Recently viewed recommendations in SQLite | – | Santiago | [Local storage](../sprint_3_corrections/Santiago_local_storage.md) |
+| Profile photo processed on an isolate | – | Santiago | [Isolate](../sprint_3_corrections/Santiago_profile_photo_isolate.md) |
+| TBD | Martín | | TBD (Martín) |
+| TBD | | Juliana | TBD (Juliana) |
+| TBD | | Jerónimo | TBD (Jerónimo) |
+
+---
+
+## 2. Value proposition [10 points]
+
+*Justify that the value proposition is delivered, based on the implemented features, the implemented business questions, the revenue model and the collected data, and compare the first value proposition with the final app.*
+
+### 2.1 Value proposition as first described
+TBD (responsible: TBD)
+
+### 2.2 Features that deliver it
+TBD — refer to section [5a](#5a-features-delivered).
+
+### 2.3 Business questions and collected data
+
+| Business question | Collected data (Admin Web) |
+|---|---|
+| Home load time per platform (Miguel) | [Admin Web](evidence/miguel_home_load_time/admin_web_home_load_time.jpg) |
+| Errors vs. saved products (Juliana) | [Correlation overview](evidence/juliana_bq_dashboard/01_dashboard_overview.png) · [Business insight](evidence/juliana_bq_dashboard/02_business_insight.png) |
+| Online stores in saved products (Santiago) | [Overview](evidence/stores_dashboard/01_online_stores_overview.png) · [Ranking](evidence/stores_dashboard/02_online_stores_ranking_detail.png) |
+| Nearby store detail opens per week (Juan Felipe) | [Admin Web](evidence/juan_felipe_nearby_bq/01_admin_web_nearby_detail_opens.png) |
+| Products unpurchased for 30+ days (Martín) | [BQ page](Martin_unpurchased_for_30_days_BQ.md#admin-web) |
+| TBD (Jerónimo) | TBD |
+
+TBD: short interpretation of what these numbers say about the value proposition.
+
+### 2.4 Revenue model
+TBD
+
+### 2.5 First description vs. final app
+
+| Promised in Sprint 1 | Final app | Comment |
+|---|---|---|
+| TBD | TBD | TBD |
+
+---
+
+## 3. Micro-optimization strategies [40 points]
+
+*Design, implement and justify micro-optimizations; show their impact with a profiling tool, with before and after logs or screenshots and the code that supports them.*
+
+| Member | Platform | What was optimized | Tool | Before / after and code |
+|---|---|---|---|---|
+| Juliana | iOS | Search filtering (isolate, debounce, LFU) | Flutter DevTools | [Profiling](profiling/juliana/README.md) · [Product Search](Juliana_product_search.md#micro-optimization) |
+| Miguel | Android | Home load path | Android Studio Profiler (System Trace) | [Profiling](profiling/miguel/README.md) |
+| Martín | Android | Image memory and overdraw in the Store Directory | TBD | [Store Directory](Martin_store_directory.md#micro-optimization-image-memory-and-overdraw) |
+| Juan Felipe | Android | Monthly Spending: allocations and recompositions | Android Studio Profiler (Java/Kotlin allocations) | [Profiling](profiling/juan_felipe/README.md) |
+| Santiago | iOS | TBD | TBD | TBD |
+| Jerónimo | iOS | TBD | TBD | TBD |
+
+---
+
+## 4. New views [15 points]
+
+| Member | Platform | View | Page |
+|---|---|---|---|
+| Juliana | iOS | Search Results | [Global Product Search](Juliana_product_search.md) |
+| Santiago | iOS | Stores view | [Stores view](Santiago_stores_view.md) |
+| Jerónimo | iOS | TBD (Category Spending Detail) | TBD |
+| Miguel | Android | Search Results | [Global Product Search](Miguel_product_search.md) |
+| Martín | Android | Store Directory / Store detail | [Store Directory](Martin_store_directory.md) |
+| Juan Felipe | Android | Category Spending Detail | [Monthly Spending](Juan_Felipe_monthly_spending.md#what-the-user-sees) |
+
+---
+
+## 5. Functionalities and design details [0 points – required for grading]
+
+### 5a. Features delivered
+
+| Functionality | Sprint | Android (Kotlin) | iOS (Flutter) | Pages |
+|---|---|---|---|---|
+| Authentication and profile | 2 | Juan Felipe, Miguel | Jerónimo, Santiago | [Sprint 2](../sprint_2/) |
+| Product creation and management | 2 | Miguel | Juliana | [Sprint 2](../sprint_2/) |
+| Wishlist management | 2 | Miguel, Juan Felipe | Juliana, Jerónimo | [Sprint 2](../sprint_2/) |
+| Smart recommendations | 3 | Juan Felipe, Miguel | Juliana, Santiago | [Sprint 3](../sprint_3/sprint_3_wiki.md#31-features-delivered) |
+| Context-aware nearby stores | 3 | Juan Felipe, Miguel | Juliana, Jerónimo, Santiago | [Sprint 3](../sprint_3/sprint_3_wiki.md#31-features-delivered) |
+| Home and navigation | 3 | Martín | Jerónimo | [Sprint 3](../sprint_3/sprint_3_wiki.md#31-features-delivered) |
+| Global Product Search & Filters | 4 | Miguel | Juliana | [Miguel](Miguel_product_search.md) · [Juliana](Juliana_product_search.md) |
+| Store Directory by Category | 4 | Martín | Santiago | [Martín](Martin_store_directory.md) · [Santiago](Santiago_stores_view.md) |
+| Monthly Spending Summary | 4 | Juan Felipe | Jerónimo | [Juan Felipe](Juan_Felipe_monthly_spending.md) · TBD (Jerónimo) |
+| Biometric unlock / Face ID | 4 | Juan Felipe | Juliana | [Juan Felipe](Juan_Felipe_biometric_unlock.md) · [Juliana](Juliana_face_id.md) |
+| Picture links and gallery photos | 4 | Juan Felipe | TBD | [Juan Felipe](Juan_Felipe_picture_links_and_gallery.md) |
+
+TBD: confirm the Sprint 2 and Sprint 3 rows against the earlier wikis.
+
+### 5b. Business questions of Sprint 4
+
+These questions are different from the Sprint 2 and Sprint 3 ones. Each one is calculated in the shared backend behind `get_admin_analytics` and shown in the Admin Web.
+
+| Owner | Platform | Business question | Type | Rationale | Page |
+|---|---|---|---|---|---|
+| Miguel | Android | What is the average loading time of the Home screen per platform? | Type 1 | Measures app performance; Home is the first impression of the app. | [Home load time](Miguel_home_load_time_BQ.md) |
+| Juliana | iOS | Is there a relationship between the number of errors a user experiences and the number of products they save? | Type * (1 + 2) | Crosses technical errors with saving behavior. | [Errors vs. saved products](Juliana_errors_vs_products_BQ.md) |
+| Martín | Android | How many saved products have stayed unpurchased for more than 30 days? | Type 2 | Shows how many saved items stay pending a month after being added. | [Unpurchased 30+ days](Martin_unpurchased_for_30_days_BQ.md) |
+| Santiago | iOS | Which online stores (link domains) appear most in saved products? | Type 4 | Data a partner store or brand would value. | [Store domains](Santiago_store_domains_BQ.md) |
+| Juan Felipe | Android | How many users open a nearby store's detail per week? | Type 3 | Shows whether the nearby-store feature is actually used each week. | [Nearby detail opens](Juan_Felipe_nearby_detail_opens_BQ.md) |
+| Jerónimo | iOS | TBD | TBD | TBD | TBD |
+
+### 5c. Eventual connectivity strategies
+
+| Member | Feature | Where it is explained |
+|---|---|---|
+| Juliana | Product Search · Face ID | [Product Search](Juliana_product_search.md#eventual-connectivity) · [Face ID](Juliana_face_id.md#eventual-connectivity) |
+| Santiago | Stores view | [Stores view](Santiago_stores_view.md#eventual-connectivity) |
+| Jerónimo | TBD | TBD |
+| Miguel | Product Search | [Product Search](Miguel_product_search.md#eventual-connectivity) |
+| Martín | Store Directory | [Store Directory](Martin_store_directory.md#eventual-connectivity) |
+| Juan Felipe | Monthly Spending | [Monthly Spending](Juan_Felipe_monthly_spending.md#eventual-connectivity) |
+
+### 5d. Local storage strategies
+
+| Member | Feature | Strategy | Where it is explained |
+|---|---|---|---|
+| Juliana | Product Search | SharedPreferences | [Product Search](Juliana_product_search.md#local-storage-sharedpreferences) |
+| Santiago | Stores view | SQLite (last grouping) | [Stores view](Santiago_stores_view.md#local-storage-the-last-grouping-in-sqlite) |
+| Jerónimo | TBD | TBD | TBD |
+| Miguel | Product Search | Room + SharedPreferences | [Product Search](Miguel_product_search.md#local-storage) |
+| Martín | Store Directory | Preferences DataStore + Firestore cache | [Store Directory](Martin_store_directory.md#local-storage) |
+| Juan Felipe | Monthly Spending | SQLite (SQLiteOpenHelper) | [Monthly Spending](Juan_Felipe_monthly_spending.md#local-storage) |
+
+### 5e. Multi-threading strategies
+
+| Member | Feature | Strategy | Where it is explained |
+|---|---|---|---|
+| Juliana | Product Search | Background isolate + debounce | [Isolate](Juliana_product_search.md#multithreading-background-isolate) · [Concurrency](Juliana_product_search.md#concurrency-debouncing-and-asynchronous-coordination) |
+| Santiago | Stores view | Grouping on a background isolate | [Stores view](Santiago_stores_view.md#multithreading-grouping-on-a-background-isolate) |
+| Jerónimo | TBD | TBD | TBD |
+| Miguel | Product Search | Kotlin Flow pipeline (`debounce`, `mapLatest`, `Dispatchers.Default`) | [Product Search](Miguel_product_search.md#concurrency-a-kotlin-flow-pipeline) |
+| Martín | Store Directory | Flow from Firestore, mapping and indexing on `Dispatchers.Default` | [Store Directory](Martin_store_directory.md#concurrency-from-firestore-to-the-screen) |
+| Juan Felipe | Monthly Spending | Parallel `async` on IO, nested `async` on Default | [Monthly Spending](Juan_Felipe_monthly_spending.md#concurrency) |
+
+### 5f. Caching strategies
+
+| Member | Feature | Strategy | Where it is explained |
+|---|---|---|---|
+| Juliana | Product Search | LFU cache | [Product Search](Juliana_product_search.md#caching-least-frequently-used-lfu) |
+| Santiago | Stores view | TBD (see page) | [Stores view](Santiago_stores_view.md#caching) |
+| Jerónimo | TBD | TBD | TBD |
+| Miguel | Product Search | LFU cache | [Product Search](Miguel_product_search.md#caching-lfu-least-frequently-used) |
+| Martín | Store Directory | Indexes by category and store ID | [Store Directory](Martin_store_directory.md#caching-indexes-by-category-and-store-id) |
+| Juan Felipe | Monthly Spending | `SparseArrayCompat` by month | [Monthly Spending](Juan_Felipe_monthly_spending.md#caching) |
+
+---
+
+## 6. Real devices
+
+| Platform | Device | Tested by |
+|---|---|---|
+| Android | Samsung Galaxy A21s | Miguel |
+| Android | Samsung Galaxy A35 | Juan Felipe |
+| Android | TBD | Martín |
+| iOS | iPhone 14 | Juliana |
+| iOS | TBD | Santiago, Jerónimo |
+
+---
+
+## 7. Sharing the app [0 points]
+
+| Platform | What | Responsible | Status |
+|---|---|---|---|
+| Android | Firebase App Distribution `isis3510-13-android-Sprint4`, one invitation per TA, description with test users and useful locations (TAs can create a new user); then the MS Teams general-channel message: "As group 13, we have sent an apk named of isis3510-13-android-Sprint4.apk. We work in kotlin for Android" | Juan Felipe | TBD |
+| iOS | MS Teams message to the TAs to coordinate testing on a real device: "As group 13, we are ready to have our apps tested by the TAs. We work in flutter for iOS" | Juliana | TBD |
