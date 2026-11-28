@@ -1,6 +1,6 @@
 # Miguel: micro-optimization of the Home load path (Android)
 
-**Tool:** Android System Trace (Perfetto, the engine behind the Android Studio Profiler's System Trace), plus the app's own Home load measurement (the Sprint 4 Type 1 BQ).
+**Tool:** Android Studio Profiler — System Trace (*Capture System Activities*), recorded with Perfetto and opened in Android Studio, plus the app's own Home load measurement (the Sprint 4 Type 1 BQ).
 **Device:** Samsung Galaxy A21s (SM-A217M, Android 12), same Wi-Fi, same account, debug build, five cold starts per version.
 
 ## 1. Instrumentation
@@ -11,7 +11,7 @@ To see the Home load path in the profiler, the app marks it with System Trace se
 |---|---|---|
 | `WhyNot#appDependencies` | `WhyNotApplication.onCreate` | Building the dependency graph on the main thread at app start |
 | `WhyNot#homeLoad` | `ScreenLoadController` | Home's load, the interval the Type 1 BQ records |
-| `WhyNot#locationFix` | `AndroidLocationRepository.getCurrentLocation` | Waiting for the device position before asking for the nearest store |
+| `WhyNot#locationFix` | `AndroidLocationRepository.getCurrentLocation` | Waiting for the device position before asking for the nearest store. It runs on the repository's own thread, `WhyNotLocation`, so the Profiler draws it on one thread |
 
 Logcat tags `WhyNotScreenLoad` and `WhyNotLocation` print the same durations for each run.
 
@@ -26,11 +26,18 @@ The trace of a cold start showed `WhyNot#homeLoad` still open after the 20 s cap
 In [`AndroidLocationRepository`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/main/java/com/example/whynotkotlin/model/repositories/AndroidLocationRepository.kt):
 
 ```kotlin
-val known = client.lastLocation.await()
-if (known != null && known.ageMillis() <= MAX_REUSE_AGE_MILLIS) {   // 5 minutes
-    known                                       // reuse at once
-} else {
-    client.getCurrentLocation(request, null).await() ?: known ?: throw LocationUnavailableException()
+val location = withContext(locationThread) {          // thread "WhyNotLocation"
+    Trace.beginSection("WhyNot#locationFix")
+    try {
+        val known = awaitTask(client.lastLocation)
+        if (known != null && known.ageMillis() <= MAX_REUSE_AGE_MILLIS) {   // 5 minutes
+            known                                   // reuse at once
+        } else {
+            awaitTask(client.getCurrentLocation(request, null)) ?: known ?: throw LocationUnavailableException()
+        }
+    } finally {
+        Trace.endSection()
+    }
 }
 ```
 
@@ -54,7 +61,18 @@ System Trace of one cold start each ([summary](system_trace_summary.txt)):
 | `WhyNot#locationFix` | still open when the 20 s trace stopped | 17.3 ms |
 | `WhyNot#homeLoad` | still open when the 20 s trace stopped (logcat: 13 815 ms) | 1 842 ms |
 
-Raw logs: [before](before_cold_starts.txt), [after](after_cold_starts.txt). The trace files are kept outside the wiki because of their size (26 MB and 13 MB) and can be opened in Android Studio or ui.perfetto.dev.
+Raw logs: [before](before_cold_starts.txt), [after](after_cold_starts.txt). The trace files are kept outside the wiki because of their size (about 30 MB each) and can be opened in Android Studio's Profiler (*Past Recordings*).
+
+### Android Studio Profiler (System Trace)
+
+The section in Android Studio's Profiler (**Capture System Activities**), process `com.example.whynotkotlin`, thread `WhyNotLocation`, one cold start each:
+
+| Before: a new fix is requested | After: the recent known position is reused |
+|---|---|
+| ![Before](android_studio_before_locationFix.png) | ![After](android_studio_after_locationFix.png) |
+| `WhyNot#locationFix` **58.82 ms** wall: **52.25 ms sleeping** (88.8 %), 6.57 ms running | `WhyNot#locationFix` **16.25 ms** wall: 10.05 ms sleeping, 6.2 ms running |
+
+The thread states show what the optimization removes: almost all of the "before" time the thread is **sleeping, waiting** for Android to deliver a new position, while the CPU work is about the same in both (6.6 ms vs 6.2 ms). Reusing the recent position removes the wait, not computation. How long a new fix takes depends on when the fused provider delivers its next update: 51–75 ms in these recordings and 4–16 s in the five cold starts above.
 
 ## 5. A change that did not help, and why
 
