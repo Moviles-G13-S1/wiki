@@ -52,7 +52,7 @@ From the [Sprint 1 report](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-va
 | Part of the value proposition | Features that deliver it (see [5a](#5a-features-delivered)) |
 |---|---|
 | One place to save anything, from any store | Wishlists and product creation (Sprint 2); pictures from any store link or from the gallery (Sprint 4); Global Product Search & Filters across all wishlists (Sprint 4). |
-| Going back to the store to buy | Store link on every product (Sprint 2); context-aware nearby stores (Sprint 3); Store Directory by category (Sprint 4). |
+| Going back to the store to buy | Store link on every product (Sprint 2); context-aware nearby stores (Sprint 3); Store Directory by category and **Your stores**, the saved products grouped by the online store they come from (Sprint 4). |
 | Deciding when a purchase is worth it | Smart recommendations (Sprint 3); marking purchases with the price paid and the money saved (Sprint 3); Monthly Spending Summary by month and category (Sprint 4). |
 | Trust and access | Authentication and profile (Sprint 2); biometric unlock / Face ID (Sprint 4); offline access in every feature (eventual connectivity, section [5c](#5c-eventual-connectivity-strategies)). |
 
@@ -103,7 +103,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 | Miguel | Android | Home load path | Android Studio Profiler (System Trace) | [Profiling](profiling/miguel/README.md) |
 | Martín | Android | Image memory and overdraw in the Store Directory | TBD | [Store Directory](Martin_store_directory.md#micro-optimization-image-memory-and-overdraw) |
 | Juan Felipe | Android | Monthly Spending: allocations and recompositions | Android Studio Profiler (Java/Kotlin allocations) | [Profiling](profiling/juan_felipe/README.md) |
-| Santiago | iOS | TBD | TBD | TBD |
+| Santiago | iOS | Stores view: identical Firestore snapshots regrouped on new isolates, store tiles rebuilt on every notification, product photos decoded at full size | Dart VM timeline (DevTools Performance, profile build on iPhone 15) · DevTools "Highlight oversized images" and image cache | [Micro-optimizations](Santiago_stores_microoptimization.md): 4 → 1 groupings, 30 → 6 tile builds, thumbnail decode 2696×1198 → 432×192 (image cache 14.6 MB → 2.0 MB) · [Flutter PR #50](https://github.com/Moviles-G13-S1/whynot-front-flutter/pull/50) |
 | Jerónimo | iOS | TBD | TBD | TBD |
 
 ---
@@ -134,7 +134,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 | Context-aware nearby stores | 3 | Juan Felipe, Miguel | Juliana, Jerónimo, Santiago | [Sprint 3](../sprint_3/sprint_3_wiki.md#31-features-delivered) |
 | Home and navigation | 3 | Martín | Jerónimo | [Sprint 3](../sprint_3/sprint_3_wiki.md#31-features-delivered) |
 | Global Product Search & Filters | 4 | Miguel | Juliana | [Miguel](Miguel_product_search.md) · [Juliana](Juliana_product_search.md) |
-| Store Directory by Category | 4 | Martín | Santiago | [Martín](Martin_store_directory.md) · [Santiago](Santiago_stores_view.md) |
+| Store Directory by Category (iOS: Your stores, by online store) | 4 | Martín | Santiago | [Martín](Martin_store_directory.md) · [Santiago](Santiago_stores_view.md) |
 | Monthly Spending Summary | 4 | Juan Felipe | Jerónimo | [Juan Felipe](Juan_Felipe_monthly_spending.md) · TBD (Jerónimo) |
 | Biometric unlock / Face ID | 4 | Juan Felipe | Juliana | [Juan Felipe](Juan_Felipe_biometric_unlock.md) · [Juliana](Juliana_face_id.md) |
 | Picture links and gallery photos | 4 | Juan Felipe | TBD | [Juan Felipe](Juan_Felipe_picture_links_and_gallery.md) |
@@ -170,7 +170,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 | Member | Feature | Strategy | Where it is explained |
 |---|---|---|---|
 | Juliana | Product Search | SharedPreferences | [Product Search](Juliana_product_search.md#local-storage-sharedpreferences) |
-| Santiago | Stores view | SQLite (last grouping) | [Stores view](Santiago_stores_view.md#local-storage-the-last-grouping-in-sqlite) |
+| Santiago | Stores view | File storage: the chosen store order, one JSON file per account (`path_provider` + `dart:io`) | [Stores view](Santiago_stores_view.md#local-storage-the-store-order-in-a-file) |
 | Jerónimo | TBD | TBD | TBD |
 | Miguel | Product Search | Room + SharedPreferences | [Product Search](Miguel_product_search.md#local-storage) |
 | Martín | Store Directory | Preferences DataStore + Firestore cache | [Store Directory](Martin_store_directory.md#local-storage) |
@@ -192,7 +192,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 | Member | Feature | Strategy | Where it is explained |
 |---|---|---|---|
 | Juliana | Product Search | LFU cache | [Product Search](Juliana_product_search.md#caching-least-frequently-used-lfu) |
-| Santiago | Stores view | TBD (see page) | [Stores view](Santiago_stores_view.md#caching) |
+| Santiago | Stores view | Disk image cache for logos and thumbnails (`cached_network_image`) + device copy of the last server-confirmed grouping (SQLite) | [Stores view](Santiago_stores_view.md#caching) · [Device copy](Santiago_stores_view.md#device-copy-of-the-last-grouping-sqlite) |
 | Jerónimo | TBD | TBD | TBD |
 | Miguel | Product Search | LFU cache | [Product Search](Miguel_product_search.md#caching-lfu-least-frequently-used) |
 | Martín | Store Directory | Indexes by category and store ID | [Store Directory](Martin_store_directory.md#caching-indexes-by-category-and-store-id) |
@@ -208,7 +208,8 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 | Android | Samsung Galaxy A35 | Juan Felipe |
 | Android | TBD | Martín |
 | iOS | iPhone 14 | Juliana |
-| iOS | TBD | Santiago, Jerónimo |
+| iOS | iPhone 15 (iOS 27.2) | Santiago |
+| iOS | TBD | Jerónimo |
 
 ---
 
