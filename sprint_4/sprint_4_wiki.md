@@ -33,7 +33,7 @@ All Sprint 2 and Sprint 3 features are part of this delivery. Changes made becau
 | Recently viewed recommendations in SQLite | – | Santiago | [Local storage](../sprint_3_corrections/Santiago_local_storage.md) |
 | Profile photo processed on an isolate | – | Santiago | [Isolate](../sprint_3_corrections/Santiago_profile_photo_isolate.md) |
 | Offline store card and nearest-store lookup cache on Home | Martín | – | Users can save a nearby store’s details as a text file in Downloads. An eight-slot memory cache reuses recent lookups for the same account, category and location. Kotlin unit tests and debug build passed. |
-| TBD | | Juliana | TBD (Juliana) |
+| Cache for product categories (20-minute TTL) | – | Juliana | TBD: Juliana confirms whether this came from the Sprint 3 feedback and adds the page |
 | TBD | | Jerónimo | TBD (Jerónimo) |
 
 ---
