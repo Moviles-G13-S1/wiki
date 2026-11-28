@@ -1,0 +1,30 @@
+11-27 16:54:18.184  1810  1810 D WhyNotSearch: MISS ""
+11-27 16:54:18.195  1810  1810 D WhyNotSearch: PUT "" size=1/32
+11-27 16:54:37.306  1810  1810 D WhyNotSearch: MISS "m"
+11-27 16:54:37.311  1810  1810 D WhyNotSearch: PUT "m" size=2/32
+11-27 16:54:39.408  1810  1810 D WhyNotSearch: MISS "mo"
+11-27 16:54:39.412  1810  1810 D WhyNotSearch: PUT "mo" size=3/32
+11-27 16:54:39.952  1810  1810 D WhyNotSearch: MISS "moc"
+11-27 16:54:39.956  1810  1810 D WhyNotSearch: PUT "moc" size=4/32
+11-27 16:54:40.413  1810  1810 D WhyNotSearch: MISS "moch"
+11-27 16:54:40.417  1810  1810 D WhyNotSearch: PUT "moch" size=5/32
+11-27 16:54:40.790  1810  1810 D WhyNotSearch: MISS "mochi"
+11-27 16:54:40.794  1810  1810 D WhyNotSearch: PUT "mochi" size=6/32
+11-27 16:54:41.211  1810  1810 D WhyNotSearch: MISS "mochil"
+11-27 16:54:41.217  1810  1810 D WhyNotSearch: PUT "mochil" size=7/32
+11-27 16:54:41.494  1810  1810 D WhyNotSearch: MISS "mochila"
+11-27 16:54:41.497  1810  1810 D WhyNotSearch: PUT "mochila" size=8/32
+11-27 16:54:51.161  1810  1810 D WhyNotSearch: HIT "mochil" uses=2
+11-27 16:54:51.644  1810  1810 D WhyNotSearch: HIT "mochi" uses=2
+11-27 16:54:52.081  1810  1810 D WhyNotSearch: HIT "moch" uses=2
+11-27 16:54:52.642  1810  1810 D WhyNotSearch: HIT "moc" uses=2
+11-27 16:54:53.179  1810  1810 D WhyNotSearch: HIT "mo" uses=2
+11-27 16:54:53.741  1810  1810 D WhyNotSearch: HIT "m" uses=2
+11-27 16:54:53.958  1810  1810 D WhyNotSearch: HIT "" uses=2
+11-27 16:54:56.308  1810  1810 D WhyNotSearch: HIT "m" uses=3
+11-27 16:54:56.838  1810  1810 D WhyNotSearch: HIT "mo" uses=3
+11-27 16:54:57.143  1810  1810 D WhyNotSearch: HIT "moc" uses=3
+11-27 16:54:57.494  1810  1810 D WhyNotSearch: HIT "moch" uses=3
+11-27 16:54:57.836  1810  1810 D WhyNotSearch: HIT "mochi" uses=3
+11-27 16:54:58.094  1810  1810 D WhyNotSearch: HIT "mochil" uses=3
+11-27 16:54:58.364  1810  1810 D WhyNotSearch: HIT "mochila" uses=2

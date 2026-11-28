@@ -1,0 +1,15 @@
+run 1 TotalTime: 3931
+run 1 11-27 17:19:30.685 15175 15238 D WhyNotLocation: fix in 21ms source=recent(age=8s)
+run 1 11-27 17:19:32.763 15175 15175 D WhyNotScreenLoad: home loaded in 2167ms online=true
+run 2 TotalTime: 3890
+run 2 11-27 17:19:56.451 15336 15386 D WhyNotLocation: fix in 14ms source=recent(age=34s)
+run 2 11-27 17:19:58.138 15336 15336 D WhyNotScreenLoad: home loaded in 1754ms online=true
+run 3 TotalTime: 3852
+run 3 11-27 17:20:22.171 15662 15688 D WhyNotLocation: fix in 17ms source=recent(age=60s)
+run 3 11-27 17:20:24.465 15662 15662 D WhyNotScreenLoad: home loaded in 2364ms online=true
+run 4 TotalTime: 3860
+run 4 11-27 17:20:47.903 15792 15841 D WhyNotLocation: fix in 17ms source=recent(age=86s)
+run 4 11-27 17:20:52.544 15792 15792 D WhyNotScreenLoad: home loaded in 4720ms online=true
+run 5 TotalTime: 3854
+run 5 11-27 17:21:13.632 15920 15975 D WhyNotLocation: fix in 17ms source=recent(age=111s)
+run 5 11-27 17:21:16.343 15920 15920 D WhyNotScreenLoad: home loaded in 2789ms online=true

@@ -1,0 +1,4 @@
+11-27 17:30:29.479 17782 17782 D WhyNotSearch: PUT "sony" size=1/32
+11-27 17:30:29.969 17782 17782 D WhyNotSearch: INVALIDATE (products changed) dropped=1
+11-27 17:30:29.969 17782 17782 D WhyNotSearch: MISS "sony"
+11-27 17:30:29.999 17782 17782 D WhyNotSearch: PUT "sony" size=1/32
