@@ -21,9 +21,9 @@ It supports the value proposition: after saving and buying products, the user ca
 
 ### Visual evidence
 
-| Monthly spending | Category Spending Detail | Offline | Back online |
-|---|---|---|---|
-| ![Monthly spending](evidence/juan_felipe_spending/01_summary.png) | ![Category detail](evidence/juan_felipe_spending/02_category_detail.png) | ![Offline](evidence/juan_felipe_spending/03_offline.png) | ![Back online](evidence/juan_felipe_spending/04_back_online.png) |
+| Monthly spending | Category Spending Detail |
+|---|---|
+| ![Monthly spending](evidence/juan_felipe_spending/01_summary.png) | ![Category detail](evidence/juan_felipe_spending/02_category_detail.png) |
 
 ## Architecture (MVC)
 
