@@ -3,6 +3,11 @@
 This records the existing Flutter corrections referenced in Sprint 4; it is
 separate from the new [Home/Profile rebuild optimization](../sprint_4/profiling/jeronimo/README.md).
 
+The additional [Edit Profile draft files](Jeronimo_profile_drafts.md) complete
+Jerónimo's Sprint 3 local storage contribution. That page also identifies Home's
+ongoing Stream subscriptions as the distinct concurrency strategy; they were
+already integrated in Flutter PR #31 and are not a newly added isolate.
+
 ## Independent asynchronous reads
 
 Home owns separate profile and wishlist `LiveSection` subscriptions, with

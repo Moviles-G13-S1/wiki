@@ -14,3 +14,10 @@ The original [caching and connectivity page](../sprint_3/Santiago_caching_connec
 | Strategy | Contribution |
 |---|---|
 | [Concurrency, local storage and caching in Purchases](Miguel_purchases_strategies.md) | Purchases is now computed off the main thread (`Flow` + `flowOn(Dispatchers.Default)`), remembers each user's order in DataStore and memoizes each computed order in an `ArrayMap`. Sprint 4's [Global Product Search](../sprint_4/Miguel_product_search.md) adds Room, SharedPreferences, an LFU cache and a Flow pipeline of its own. |
+
+## Jerónimo (Flutter)
+
+| Strategy | Contribution |
+|---|---|
+| [Local storage in files](Jeronimo_profile_drafts.md) | Edit Profile persists unsent, account-scoped drafts in JSON files on native platforms, with restoration, discard and confirmed-save cleanup. Browser review uses a separate localStorage adapter. |
+| [Concurrency and connectivity](Jeronimo_home_profile.md) | Home's ongoing profile and wishlist Streams load and emit independently, with isolated retries and cancellation. This existing Stream strategy is separate from the teammates' listed one-shot Future strategies. |

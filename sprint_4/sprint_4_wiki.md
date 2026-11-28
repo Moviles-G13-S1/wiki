@@ -34,7 +34,7 @@ All Sprint 2 and Sprint 3 features are part of this delivery. Changes made becau
 | Profile photo processed on an isolate | – | Santiago | [Isolate](../sprint_3_corrections/Santiago_profile_photo_isolate.md) |
 | Offline store card and nearest-store lookup cache on Home | Martín | – | Users can save a nearby store’s details as a text file in Downloads. An eight-slot memory cache reuses recent lookups for the same account, category and location. Kotlin unit tests and debug build passed. |
 | Cache for product categories (20-minute TTL) | – | Juliana | |
-| Independent Home/Profile reads and Auth/Home/Profile connectivity recovery | – | Jerónimo | [Concurrency, lifecycle and connectivity corrections](../sprint_3_corrections/Jeronimo_home_profile.md) |
+| Independent Home/Profile Stream loads, connectivity recovery and unsent Profile drafts in files | – | Jerónimo | [Concurrency and connectivity](../sprint_3_corrections/Jeronimo_home_profile.md) · [Draft file storage and Stream evidence](../sprint_3_corrections/Jeronimo_profile_drafts.md) |
 
 ---
 
