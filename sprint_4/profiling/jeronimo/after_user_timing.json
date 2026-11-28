@@ -1,0 +1,460 @@
+{
+  "variant": "after",
+  "platform": "Flutter Web / Chrome",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "viewport": [
+    1536,
+    776
+  ],
+  "samples": [
+    {
+      "screen": "Home",
+      "scenario": "unrelated_age",
+      "updates": 12,
+      "elapsedMs": 12080.199999988079,
+      "builds": {}
+    },
+    {
+      "screen": "Home",
+      "scenario": "metadata",
+      "updates": 12,
+      "elapsedMs": 12081.199999988079,
+      "builds": {}
+    },
+    {
+      "screen": "Home",
+      "scenario": "connectivity",
+      "updates": 12,
+      "elapsedMs": 10839.199999988079,
+      "builds": {}
+    },
+    {
+      "screen": "Home",
+      "scenario": "name",
+      "updates": 12,
+      "elapsedMs": 10665.59999999404,
+      "builds": {
+        "Home/name/Home greeting": 12
+      }
+    },
+    {
+      "screen": "Profile",
+      "scenario": "unrelated_age",
+      "updates": 12,
+      "elapsedMs": 12087.300000011921,
+      "builds": {
+        "Profile/unrelated_age/Profile field: Age": 12
+      }
+    },
+    {
+      "screen": "Profile",
+      "scenario": "metadata",
+      "updates": 12,
+      "elapsedMs": 12083.799999982119,
+      "builds": {}
+    },
+    {
+      "screen": "Profile",
+      "scenario": "connectivity",
+      "updates": 12,
+      "elapsedMs": 11217.200000017881,
+      "builds": {
+        "Profile/connectivity/Profile avatar": 6
+      }
+    },
+    {
+      "screen": "Profile",
+      "scenario": "name",
+      "updates": 12,
+      "elapsedMs": 10381,
+      "builds": {}
+    }
+  ],
+  "userTimingEntries": [
+    {
+      "name": "WhyNot build: warmup/Home greeting",
+      "entryType": "mark",
+      "startTime": 432.80000001192093,
+      "duration": 0
+    },
+    {
+      "name": "305-WhyNot scenario: Home/unrelated_age-begin-1",
+      "entryType": "mark",
+      "startTime": 11628.200000017881,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Home/unrelated_age",
+      "entryType": "measure",
+      "startTime": 11628.200000017881,
+      "duration": 12080.09999999404
+    },
+    {
+      "name": "305-WhyNot scenario: Home/unrelated_age-end",
+      "entryType": "mark",
+      "startTime": 23708.30000001192,
+      "duration": 0
+    },
+    {
+      "name": "557-WhyNot scenario: Home/metadata-begin-1",
+      "entryType": "mark",
+      "startTime": 25723.20000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Home/metadata",
+      "entryType": "measure",
+      "startTime": 25723.20000001788,
+      "duration": 12081.199999988079
+    },
+    {
+      "name": "557-WhyNot scenario: Home/metadata-end",
+      "entryType": "mark",
+      "startTime": 37804.40000000596,
+      "duration": 0
+    },
+    {
+      "name": "845-WhyNot scenario: Home/connectivity-begin-1",
+      "entryType": "mark",
+      "startTime": 39817.20000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Home/connectivity",
+      "entryType": "measure",
+      "startTime": 39817.20000001788,
+      "duration": 10839
+    },
+    {
+      "name": "845-WhyNot scenario: Home/connectivity-end",
+      "entryType": "mark",
+      "startTime": 50656.20000001788,
+      "duration": 0
+    },
+    {
+      "name": "1152-WhyNot scenario: Home/name-begin-1",
+      "entryType": "mark",
+      "startTime": 52678.40000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Home/name",
+      "entryType": "measure",
+      "startTime": 52678.40000000596,
+      "duration": 10665.59999999404
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 53586.60000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 54593.90000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 55600.20000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 56607,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 57614.20000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 58620.90000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 59627.70000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 60634.30000001192,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 61641.10000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 62648.40000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 63155.5,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Home greeting",
+      "entryType": "mark",
+      "startTime": 63245.80000001192,
+      "duration": 0
+    },
+    {
+      "name": "1152-WhyNot scenario: Home/name-end",
+      "entryType": "mark",
+      "startTime": 63344,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile content",
+      "entryType": "mark",
+      "startTime": 63386.10000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile avatar",
+      "entryType": "mark",
+      "startTime": 63388.60000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile field: Email",
+      "entryType": "mark",
+      "startTime": 63391,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile field: Gender",
+      "entryType": "mark",
+      "startTime": 63392,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 63392.90000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile field: City",
+      "entryType": "mark",
+      "startTime": 63394.30000001192,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile field: Password",
+      "entryType": "mark",
+      "startTime": 63395.10000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Home/name/Profile field: Preferred Category",
+      "entryType": "mark",
+      "startTime": 63395.80000001192,
+      "duration": 0
+    },
+    {
+      "name": "1492-WhyNot scenario: Profile/unrelated_age-begin-1",
+      "entryType": "mark",
+      "startTime": 67551.40000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Profile/unrelated_age",
+      "entryType": "measure",
+      "startTime": 67551.40000000596,
+      "duration": 12087.300000011921
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 68466.60000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 69473.5,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 70480.10000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 71487,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 72493.80000001192,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 73500.5,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 74507.60000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 75514.40000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 76521.10000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 77528,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 78534.60000002384,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/unrelated_age/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 79541.5,
+      "duration": 0
+    },
+    {
+      "name": "1492-WhyNot scenario: Profile/unrelated_age-end",
+      "entryType": "mark",
+      "startTime": 79638.70000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: warmup/Profile field: Age",
+      "entryType": "mark",
+      "startTime": 80548.70000001788,
+      "duration": 0
+    },
+    {
+      "name": "1744-WhyNot scenario: Profile/metadata-begin-1",
+      "entryType": "mark",
+      "startTime": 81651.30000001192,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Profile/metadata",
+      "entryType": "measure",
+      "startTime": 81651.30000001192,
+      "duration": 12083.59999999404
+    },
+    {
+      "name": "1744-WhyNot scenario: Profile/metadata-end",
+      "entryType": "mark",
+      "startTime": 93734.90000000596,
+      "duration": 0
+    },
+    {
+      "name": "1995-WhyNot scenario: Profile/connectivity-begin-1",
+      "entryType": "mark",
+      "startTime": 95737.5,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Profile/connectivity",
+      "entryType": "measure",
+      "startTime": 95737.5,
+      "duration": 11217
+    },
+    {
+      "name": "WhyNot build: Profile/connectivity/Profile avatar",
+      "entryType": "mark",
+      "startTime": 97664.30000001192,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/connectivity/Profile avatar",
+      "entryType": "mark",
+      "startTime": 98803.40000000596,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/connectivity/Profile avatar",
+      "entryType": "mark",
+      "startTime": 100816.70000001788,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/connectivity/Profile avatar",
+      "entryType": "mark",
+      "startTime": 102830.80000001192,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/connectivity/Profile avatar",
+      "entryType": "mark",
+      "startTime": 104844,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot build: Profile/connectivity/Profile avatar",
+      "entryType": "mark",
+      "startTime": 106857.5,
+      "duration": 0
+    },
+    {
+      "name": "1995-WhyNot scenario: Profile/connectivity-end",
+      "entryType": "mark",
+      "startTime": 106954.5,
+      "duration": 0
+    },
+    {
+      "name": "2263-WhyNot scenario: Profile/name-begin-1",
+      "entryType": "mark",
+      "startTime": 108962.5,
+      "duration": 0
+    },
+    {
+      "name": "WhyNot scenario: Profile/name",
+      "entryType": "measure",
+      "startTime": 108962.5,
+      "duration": 10380.5
+    },
+    {
+      "name": "2263-WhyNot scenario: Profile/name-end",
+      "entryType": "mark",
+      "startTime": 119343,
+      "duration": 0
+    }
+  ],
+  "note": "Elapsed scenario time includes 80 ms pacing per update; it is not build time or user latency."
+}
