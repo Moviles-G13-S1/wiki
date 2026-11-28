@@ -5,7 +5,6 @@ Corrections to the Sprint 3 deliverable are documented in [Sprint 3 – Correcti
 
 Teams: Android (Kotlin) is Juan Felipe Sáenz, Miguel Velandia and Martín Riveira. iOS (Flutter) is Juliana Durán, Santiago Casasbuenas and Jerónimo Franco.
 
-> Sections follow the "Wiki / Repository Contents" items of the Sprint 4 activity description. **TBD** marks what the owner still has to add.
 
 ---
 
@@ -137,7 +136,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 | Store Directory by Category (iOS: Your stores, by online store) | 4 | Martín | Santiago | [Martín](Martin_store_directory.md) · [Santiago](Santiago_stores_view.md) |
 | Monthly Spending Summary | 4 | Juan Felipe | Jerónimo | [Juan Felipe](Juan_Felipe_monthly_spending.md) · TBD (Jerónimo) |
 | Biometric unlock / Face ID | 4 | Juan Felipe | Juliana | [Juan Felipe](Juan_Felipe_biometric_unlock.md) · [Juliana](Juliana_face_id.md) |
-| Picture links and gallery photos | 4 | Juan Felipe | TBD | [Juan Felipe](Juan_Felipe_picture_links_and_gallery.md) |
+| Picture links and gallery photos | 4 | Juan Felipe | - | [Juan Felipe](Juan_Felipe_picture_links_and_gallery.md) |
 
 
 
