@@ -33,7 +33,7 @@ All Sprint 2 and Sprint 3 features are part of this delivery. Changes made becau
 | Concurrency, local storage and caching in Purchases | Miguel | – | [Purchases strategies](../sprint_3_corrections/Miguel_purchases_strategies.md) |
 | Recently viewed recommendations in SQLite | – | Santiago | [Local storage](../sprint_3_corrections/Santiago_local_storage.md) |
 | Profile photo processed on an isolate | – | Santiago | [Isolate](../sprint_3_corrections/Santiago_profile_photo_isolate.md) |
-| TBD | Martín | | TBD (Martín) |
+| Offline store card and nearest-store lookup cache on Home | Martín | – | Users can save a nearby store’s details as a text file in Downloads. An eight-slot memory cache reuses recent lookups for the same account, category and location. Kotlin unit tests and debug build passed. |
 | TBD | | Juliana | TBD (Juliana) |
 | TBD | | Jerónimo | TBD (Jerónimo) |
 
@@ -101,7 +101,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 |---|---|---|---|---|
 | Juliana | iOS | Search filtering (isolate, debounce, LFU) | Flutter DevTools | [Profiling](profiling/juliana/README.md) · [Product Search](Juliana_product_search.md#micro-optimization) |
 | Miguel | Android | Home load path | Android Studio Profiler (System Trace) | [Profiling](profiling/miguel/README.md) |
-| Martín | Android | Image memory and overdraw in the Store Directory | TBD | [Store Directory](Martin_store_directory.md#micro-optimization-image-memory-and-overdraw) |
+| Martín | Android | Image memory and overdraw in the Store Directory | Android Studio Memory Profiler and Android Debug GPU Overdraw | [Store Directory](Martin_store_directory.md#micro-optimization-image-memory-and-overdraw) |
 | Juan Felipe | Android | Monthly Spending: allocations and recompositions | Android Studio Profiler (Java/Kotlin allocations) | [Profiling](profiling/juan_felipe/README.md) |
 | Santiago | iOS | Stores view: identical Firestore snapshots regrouped on new isolates, store tiles rebuilt on every notification, product photos decoded at full size | Dart VM timeline (DevTools Performance, profile build on iPhone 15) · DevTools "Highlight oversized images" and image cache | [Micro-optimizations](Santiago_stores_microoptimization.md): 4 → 1 groupings, 30 → 6 tile builds, thumbnail decode 2696×1198 → 432×192 (image cache 14.6 MB → 2.0 MB) · [Flutter PR #50](https://github.com/Moviles-G13-S1/whynot-front-flutter/pull/50) |
 | Jerónimo | iOS | TBD | TBD | TBD |
@@ -206,7 +206,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 |---|---|---|
 | Android | Samsung Galaxy A21s | Miguel |
 | Android | Samsung Galaxy A35 | Juan Felipe |
-| Android | TBD | Martín |
+| Android | Samsung Galaxy A35 | Martín |
 | iOS | iPhone 14 | Juliana |
 | iOS | iPhone 15 (iOS 27.2) | Santiago |
 | iOS | TBD | Jerónimo |
