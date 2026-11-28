@@ -1,8 +1,0 @@
-== BEFORE (fresh fix every load) - cold start, Android Studio System Trace / Perfetto
-  WhyNot#homeLoad          still open when the trace stopped (logcat for this run: home loaded in 13815ms)
-  WhyNot#locationFix       still open when the trace stopped (logcat for this run: home loaded in 13815ms)
-  WhyNot#appDependencies       992.4 ms
-== AFTER (recent known location reused) - cold start
-  WhyNot#homeLoad             1842.0 ms
-  WhyNot#locationFix            17.3 ms
-  WhyNot#appDependencies       985.2 ms
