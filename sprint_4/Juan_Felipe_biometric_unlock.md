@@ -15,12 +15,6 @@ Android counterpart of the Flutter Face ID feature: a saved session can be unloc
 - **Log in with password** signs out and opens the login screen.
 - Back closes the app instead of skipping the lock.
 
-### Visual evidence
-
-| Activation | Unlock |
-|---|---|
-| ![Biometric offer](evidence/juan_felipe_biometric/01_biometric_offer.png) | ![Biometric unlock](evidence/juan_felipe_biometric/02_biometric_unlock.png) |
-
 ## Implementation
 
 - [`BiometricController`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/main/java/com/example/whynotkotlin/controller/BiometricController.kt) keeps the per-account choice and whether the current app run is already unlocked.
@@ -33,6 +27,10 @@ Android counterpart of the Flutter Face ID feature: a saved session can be unloc
 Only the opt-in choice is stored, in DataStore Preferences ([`BiometricPreferenceStore`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/main/java/com/example/whynotkotlin/model/repositories/BiometricPreferenceStore.kt)), one key per uid. No password or token is stored; Firebase keeps the session.
 
 ## Verification
+
+- [`BiometricControllerTest`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/test/java/com/example/whynotkotlin/controller/BiometricControllerTest.kt) (4 tests).
+- Tested on the Samsung Galaxy A35: activation, unlock, cancel and retry, Back, and log in with password.
+
 
 - [`BiometricControllerTest`](https://github.com/Moviles-G13-S1/whynot-front-kotlin/blob/main/app/src/test/java/com/example/whynotkotlin/controller/BiometricControllerTest.kt) (4 tests).
 - Tested on the Samsung Galaxy A35: activation, unlock, cancel and retry, Back, and log in with password.
