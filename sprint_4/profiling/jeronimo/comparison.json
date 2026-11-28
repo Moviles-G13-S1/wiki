@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "screen": "Home",
+      "scenario": "unrelated_age",
+      "before": 12,
+      "after": 0,
+      "reductionPercent": 100.0
+    },
+    {
+      "screen": "Home",
+      "scenario": "metadata",
+      "before": 12,
+      "after": 0,
+      "reductionPercent": 100.0
+    },
+    {
+      "screen": "Home",
+      "scenario": "connectivity",
+      "before": 0,
+      "after": 0,
+      "reductionPercent": null
+    },
+    {
+      "screen": "Home",
+      "scenario": "name",
+      "before": 12,
+      "after": 12,
+      "reductionPercent": 0.0
+    },
+    {
+      "screen": "Profile",
+      "scenario": "unrelated_age",
+      "before": 96,
+      "after": 12,
+      "reductionPercent": 87.5
+    },
+    {
+      "screen": "Profile",
+      "scenario": "metadata",
+      "before": 96,
+      "after": 0,
+      "reductionPercent": 100.0
+    },
+    {
+      "screen": "Profile",
+      "scenario": "connectivity",
+      "before": 96,
+      "after": 6,
+      "reductionPercent": 93.75
+    },
+    {
+      "screen": "Profile",
+      "scenario": "name",
+      "before": 96,
+      "after": 0,
+      "reductionPercent": 100.0
+    }
+  ],
+  "totalBefore": 420,
+  "totalAfter": 30,
+  "scope": "Selected instrumented build calls only, excluding warmup; not all app builds or frame times."
+}

@@ -1,0 +1,68 @@
+diff --git a/lib/views/screens/home_screen.dart b/lib/views/screens/home_screen.dart
+index 0d28325..04d82bb 100644
+--- a/lib/views/screens/home_screen.dart
++++ b/lib/views/screens/home_screen.dart
+@@ -7,6 +7,7 @@ import '../widgets/app_bottom_navigation.dart';
+ import '../widgets/brand_mark.dart';
+ import '../widgets/nearby_store_section.dart';
+ import '../../controllers/home_controller.dart';
++import '../../controllers/rebuild_trace.dart';
+ import '../widgets/smart_recommendation_section.dart';
+ import '../widgets/home_content.dart';
+ import '../widgets/form_controls.dart';
+@@ -146,6 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
+                         }
+                         final fullName = snapshot.data?.name;
+                         final firstName = _firstName(fullName);
++                        RebuildTrace.record('Home greeting');
+ 
+                         return Column(
+                           crossAxisAlignment: CrossAxisAlignment.start,
+diff --git a/lib/views/screens/profile_screen.dart b/lib/views/screens/profile_screen.dart
+index 27f2adf..a59db33 100644
+--- a/lib/views/screens/profile_screen.dart
++++ b/lib/views/screens/profile_screen.dart
+@@ -8,6 +8,7 @@ import '../../models/category_catalog.dart';
+ import '../../models/city.dart';
+ import '../../controllers/live_section.dart';
+ import '../../controllers/profile_load_controller.dart';
++import '../../controllers/rebuild_trace.dart';
+ import '../widgets/profile_data_notice.dart';
+ import '../widgets/app_bottom_navigation.dart';
+ import '../widgets/form_controls.dart';
+@@ -113,6 +114,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
+                   }
+ 
+                   final profile = snapshot.data!;
++                  RebuildTrace.record('Profile content');
+                   final name = profile.name.isEmpty ? 'User' : profile.name;
+                   final email = profile.email;
+                   final gender = profile.gender;
+diff --git a/lib/views/widgets/profile_controls.dart b/lib/views/widgets/profile_controls.dart
+index 8066aaa..f04e8f2 100644
+--- a/lib/views/widgets/profile_controls.dart
++++ b/lib/views/widgets/profile_controls.dart
+@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
+ import 'package:cached_network_image/cached_network_image.dart';
+ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+ import '../../controllers/connectivity_status.dart';
++import '../../controllers/rebuild_trace.dart';
+ 
+ import '../../app/whynot_theme.dart';
+ import 'form_controls.dart';
+@@ -96,6 +97,7 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
+   @override
+   // Santiago Casasbuenas: Show the preview, stored image, or SVG fallback.
+   Widget build(BuildContext context) {
++    RebuildTrace.record('Profile avatar');
+     // Santiago Casasbuenas: Render the original avatar when no photo is available.
+     Widget fallback() => SvgPicture.asset(
+       'assets/figma/profile_avatar.svg',
+@@ -164,6 +166,7 @@ class ProfileValue extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
++    RebuildTrace.record('Profile field: $label');
+     return InkWell(
+       onTap: onTap,
+       borderRadius: BorderRadius.circular(8),

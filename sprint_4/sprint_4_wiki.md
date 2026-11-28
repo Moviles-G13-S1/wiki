@@ -34,7 +34,7 @@ All Sprint 2 and Sprint 3 features are part of this delivery. Changes made becau
 | Profile photo processed on an isolate | – | Santiago | [Isolate](../sprint_3_corrections/Santiago_profile_photo_isolate.md) |
 | Offline store card and nearest-store lookup cache on Home | Martín | – | Users can save a nearby store’s details as a text file in Downloads. An eight-slot memory cache reuses recent lookups for the same account, category and location. Kotlin unit tests and debug build passed. |
 | Cache for product categories (20-minute TTL) | – | Juliana | |
-| TBD | | Jerónimo | TBD (Jerónimo) |
+| Independent Home/Profile reads and Auth/Home/Profile connectivity recovery | – | Jerónimo | [Concurrency, lifecycle and connectivity corrections](../sprint_3_corrections/Jeronimo_home_profile.md) |
 
 ---
 
@@ -64,7 +64,7 @@ From the [Sprint 1 report](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-va
 | Online stores in saved products (Santiago) | That users really save from many different stores, and which stores matter for partnerships. | [Overview](evidence/stores_dashboard/01_online_stores_overview.png) · [Ranking](evidence/stores_dashboard/02_online_stores_ranking_detail.png) |
 | Products unpurchased for 30+ days (Martín) | How many saved products wait a long time before being bought: the moment where reminders or deals add value. | [BQ page](Martin_unpurchased_for_30_days_BQ.md#admin-web) |
 | Nearby store detail opens per week (Juan Felipe) | Whether users use the bridge from the list to a physical store. | [Admin Web](evidence/juan_felipe_nearby_bq/01_admin_web_nearby_detail_opens.png) |
-| TBD (Jerónimo) | TBD | TBD |
+| Saved products missing an image or product link (Jerónimo) | Whether saved items contain the information needed to recognize them and return to the store. | [Product completeness BQ and Admin Web](Jeronimo_product_completeness_BQ.md#admin-web) |
 
 The Sprint 2 and Sprint 3 BQs (saved products per user, recommended saves, purchases by category, money saved, buying patterns) remain in the same Admin Web and complete the picture of how products move from saved to purchased.
 
@@ -103,7 +103,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 | Martín | Android | Image memory and overdraw in the Store Directory | Android Studio Memory Profiler and Android Debug GPU Overdraw | [Store Directory](Martin_store_directory.md#micro-optimization-image-memory-and-overdraw) |
 | Juan Felipe | Android | Monthly Spending: allocations and recompositions | Android Studio Profiler (Java/Kotlin allocations) | [Profiling](profiling/juan_felipe/README.md) |
 | Santiago | iOS | Stores view: identical Firestore snapshots regrouped on new isolates, store tiles rebuilt on every notification, product photos decoded at full size | Dart VM timeline (DevTools Performance, profile build on iPhone 15) · DevTools "Highlight oversized images" and image cache | [Micro-optimizations](Santiago_stores_microoptimization.md): 4 → 1 groupings, 30 → 6 tile builds, thumbnail decode 2696×1198 → 432×192 (image cache 14.6 MB → 2.0 MB) · [Flutter PR #50](https://github.com/Moviles-G13-S1/whynot-front-flutter/pull/50) |
-| Jerónimo | iOS | TBD | TBD | TBD |
+| Jerónimo | iOS / Flutter (measured on Web) | Home/Profile: avoid unnecessary rebuilds with selective listeners and stable widgets | Dart Timeline → Chrome User Timing, Flutter Web profile build | [Profiling](profiling/jeronimo/README.md): greeting 12 → 0 on unrelated updates; measured Profile builds 96 → 0 on metadata-only updates |
 
 ---
 
@@ -113,7 +113,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 |---|---|---|---|
 | Juliana | iOS | Search Results | [Global Product Search](Juliana_product_search.md) |
 | Santiago | iOS | Stores view | [Stores view](Santiago_stores_view.md) |
-| Jerónimo | iOS | TBD (Category Spending Detail) | TBD |
+| Jerónimo | iOS / Flutter | Category Spending Detail (from Monthly Spending Summary) | [Monthly Spending](Jeronimo_monthly_spending.md#what-the-user-sees) |
 | Miguel | Android | Search Results | [Global Product Search](Miguel_product_search.md) |
 | Martín | Android | Store Directory / Store detail | [Store Directory](Martin_store_directory.md) |
 | Juan Felipe | Android | Category Spending Detail | [Monthly Spending](Juan_Felipe_monthly_spending.md#what-the-user-sees) |
@@ -134,7 +134,7 @@ The [Sprint 1 revenue model](../sprint_1/Sprint1/sprint_1.md#2-problem-solution-
 | Home and navigation | 3 | Martín | Jerónimo | [Sprint 3](../sprint_3/sprint_3_wiki.md#31-features-delivered) |
 | Global Product Search & Filters | 4 | Miguel | Juliana | [Miguel](Miguel_product_search.md) · [Juliana](Juliana_product_search.md) |
 | Store Directory by Category (iOS: Your stores, by online store) | 4 | Martín | Santiago | [Martín](Martin_store_directory.md) · [Santiago](Santiago_stores_view.md) |
-| Monthly Spending Summary | 4 | Juan Felipe | Jerónimo | [Juan Felipe](Juan_Felipe_monthly_spending.md) · TBD (Jerónimo) |
+| Monthly Spending Summary | 4 | Juan Felipe | Jerónimo | [Juan Felipe](Juan_Felipe_monthly_spending.md) · [Jerónimo](Jeronimo_monthly_spending.md) |
 | Biometric unlock / Face ID | 4 | Juan Felipe | Juliana | [Juan Felipe](Juan_Felipe_biometric_unlock.md) · [Juliana](Juliana_face_id.md) |
 | Picture links and gallery photos | 4 | Juan Felipe | - | [Juan Felipe](Juan_Felipe_picture_links_and_gallery.md) |
 
@@ -151,7 +151,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 | Martín | Android | How many saved products have stayed unpurchased for more than 30 days? | Type 2 | Shows how many saved items stay pending a month after being added. | [Unpurchased 30+ days](Martin_unpurchased_for_30_days_BQ.md) |
 | Santiago | iOS | Which online stores (link domains) appear most in saved products? | Type 4 | Data a partner store or brand would value. | [Store domains](Santiago_store_domains_BQ.md) |
 | Juan Felipe | Android | How many users open a nearby store's detail per week? | Type 3 | Shows whether the nearby-store feature is actually used each week. | [Nearby detail opens](Juan_Felipe_nearby_detail_opens_BQ.md) |
-| Jerónimo | iOS | TBD | TBD | TBD | TBD |
+| Jerónimo | iOS / Flutter | What percentage of saved products are missing an image or a product link? | Type 2 | Identifies missing product information affecting recognition and returning to the store; measures presence only. | [Product completeness](Jeronimo_product_completeness_BQ.md) |
 
 ### 5c. Eventual connectivity strategies
 
@@ -159,7 +159,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 |---|---|---|
 | Juliana | Product Search · Face ID | [Product Search](Juliana_product_search.md#eventual-connectivity) · [Face ID](Juliana_face_id.md#eventual-connectivity) |
 | Santiago | Stores view | [Stores view](Santiago_stores_view.md#eventual-connectivity) |
-| Jerónimo | TBD | TBD |
+| Jerónimo | Monthly Spending Summary · Category Spending Detail | [SQLite fallback, offline notices and automatic read recovery](Jeronimo_monthly_spending.md#eventual-connectivity) |
 | Miguel | Product Search | [Product Search](Miguel_product_search.md#eventual-connectivity) |
 | Martín | Store Directory | [Store Directory](Martin_store_directory.md#eventual-connectivity) |
 | Juan Felipe | Monthly Spending | [Monthly Spending](Juan_Felipe_monthly_spending.md#eventual-connectivity) |
@@ -170,7 +170,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 |---|---|---|---|
 | Juliana | Product Search | SharedPreferences | [Product Search](Juliana_product_search.md#local-storage-sharedpreferences) |
 | Santiago | Stores view | File storage: the chosen store order, one JSON file per account (`path_provider` + `dart:io`) | [Stores view](Santiago_stores_view.md#local-storage-the-store-order-in-a-file) |
-| Jerónimo | TBD | TBD | TBD |
+| Jerónimo | Monthly Spending | SQLite (`sqflite`): account-scoped purchased records and synchronization metadata, schema v6 | [Local storage](Jeronimo_monthly_spending.md#local-storage-sqlite) |
 | Miguel | Product Search | Room + SharedPreferences | [Product Search](Miguel_product_search.md#local-storage) |
 | Martín | Store Directory | Preferences DataStore + Firestore cache | [Store Directory](Martin_store_directory.md#local-storage) |
 | Juan Felipe | Monthly Spending | SQLite (SQLiteOpenHelper) | [Monthly Spending](Juan_Felipe_monthly_spending.md#local-storage) |
@@ -181,7 +181,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 |---|---|---|---|
 | Juliana | Product Search | Background isolate + debounce | [Isolate](Juliana_product_search.md#multithreading-background-isolate) · [Concurrency](Juliana_product_search.md#concurrency-debouncing-and-asynchronous-coordination) |
 | Santiago | Stores view | Grouping on a background isolate | [Stores view](Santiago_stores_view.md#multithreading-grouping-on-a-background-isolate) |
-| Jerónimo | TBD | TBD | TBD |
+| Jerónimo | Monthly Spending | Flutter `compute`: grouping, sorting and totals on a native background isolate; web uses the main event loop | [Concurrency](Jeronimo_monthly_spending.md#concurrency-background-isolate) |
 | Miguel | Product Search | Kotlin Flow pipeline (`debounce`, `mapLatest`, `Dispatchers.Default`) | [Product Search](Miguel_product_search.md#concurrency-a-kotlin-flow-pipeline) |
 | Martín | Store Directory | Flow from Firestore, mapping and indexing on `Dispatchers.Default` | [Store Directory](Martin_store_directory.md#concurrency-from-firestore-to-the-screen) |
 | Juan Felipe | Monthly Spending | Parallel `async` on IO, nested `async` on Default | [Monthly Spending](Juan_Felipe_monthly_spending.md#concurrency) |
@@ -192,7 +192,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 |---|---|---|---|
 | Juliana | Product Search | LFU cache | [Product Search](Juliana_product_search.md#caching-least-frequently-used-lfu) |
 | Santiago | Stores view | Disk image cache for logos and thumbnails (`cached_network_image`) + device copy of the last server-confirmed grouping (SQLite) | [Stores view](Santiago_stores_view.md#caching) · [Device copy](Santiago_stores_view.md#device-copy-of-the-last-grouping-sqlite) |
-| Jerónimo | TBD | TBD | TBD |
+| Jerónimo | Monthly Spending | Six-entry in-memory LRU by month, with snapshot invalidation and shared pending workers | [Caching](Jeronimo_monthly_spending.md#caching-lru-in-memory) |
 | Miguel | Product Search | LFU cache | [Product Search](Miguel_product_search.md#caching-lfu-least-frequently-used) |
 | Martín | Store Directory | Indexes by category and store ID | [Store Directory](Martin_store_directory.md#caching-indexes-by-category-and-store-id) |
 | Juan Felipe | Monthly Spending | `SparseArrayCompat` by month | [Monthly Spending](Juan_Felipe_monthly_spending.md#caching) |
@@ -208,7 +208,7 @@ These questions are different from the Sprint 2 and Sprint 3 ones. Each one is c
 | Android | Samsung Galaxy A35 | Martín |
 | iOS | iPhone 14 | Juliana |
 | iOS | iPhone 15 (iOS 27.2) | Santiago |
-| iOS | TBD | Jerónimo |
+| iOS | Physical-device model not provided; iPhone validation remains pending. Current profiling evidence is Flutter Web on Windows / Chrome. | Jerónimo |
 
 
 ---
